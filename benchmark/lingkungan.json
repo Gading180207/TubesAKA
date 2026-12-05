@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-05T18:01:24+07:00",
+  "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
+  "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+  "logical_cpu": 0,
+  "compiler": "g++ (GCC) 16.2.1 20260810",
+  "flags": [
+    "-std=c++11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic"
+  ],
+  "file_sha256": {
+    "main(iteratif).cpp": "cc5b8a3e56013b3d66e7e9ab87fb510c9ffe5c12c7cbb0749e9ba3e4ea559d09",
+    "main(rekursif).cpp": "55c1197541908333e4b9cd03e5b078904b0d18758e61495cf195c9488149c850",
+    "facebook_combined.txt": "f41c026ed8af3cc3359f1ca5573d0605fb09ae0eefa34544b820fd8c6e2ef296",
+    "benchmark.cpp": "462f3750a8b94e9adb11f5948867dff2a8296ef4364ca21b7f33a6330f980afe"
+  },
+  "pemanasan_per_metode": 5,
+  "ulangan_per_metode": 25
+}

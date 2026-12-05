@@ -1,0 +1,4 @@
+# Pertahankan hash berkas yang dicatat dalam metadata benchmark.
+/main(iteratif).cpp -text
+/main(rekursif).cpp -text
+/benchmark/benchmark.cpp -text

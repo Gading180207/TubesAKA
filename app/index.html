@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo LCS Pertemanan | AKA Kelompok 2</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Lewati ke konten</a>
+    <header class="masthead">
+        <div class="wrap masthead-row">
+            <p class="course">Tubes AKA <span>Kelompok 2</span></p>
+            <nav aria-label="Bagian demo">
+                <a href="#uji">Uji langsung</a>
+                <a href="#benchmark">Benchmark</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap" id="main-content" tabindex="-1">
+        <section class="intro" aria-labelledby="judul">
+            <p class="topic">Topik 172 · Facebook Ego Network</p>
+            <h1 id="judul">Kemiripan daftar teman</h1>
+            <p>Hitung teman bersama dari dua akun anonim dengan <i>Longest Common Subsequence</i> (LCS), lalu bandingkan waktu versi iteratif dan rekursif.</p>
+        </section>
+
+        <div class="workbench">
+            <section class="settings" id="uji" aria-labelledby="judul-uji">
+                <h2 id="judul-uji">Atur pengujian</h2>
+                <form id="form-lcs" novalidate>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="id-a">ID akun A</label>
+                            <input id="id-a" name="id_a" type="text" inputmode="numeric" value="0" maxlength="10" autocomplete="off" required>
+                        </div>
+                        <div class="field">
+                            <label for="id-b">ID akun B</label>
+                            <input id="id-b" name="id_b" type="text" inputmode="numeric" value="1" maxlength="10" autocomplete="off" required>
+                        </div>
+                    </div>
+                    <div class="presets" aria-label="Contoh input">
+                        <button id="contoh-awal" class="secondary" type="button">Akun 0 dan 1</button>
+                        <button id="contoh-besar" class="secondary" type="button">Contoh 400 × 400</button>
+                    </div>
+                    <div class="field">
+                        <label for="mode">Metode LCS</label>
+                        <select id="mode" name="mode">
+                            <option value="keduanya">Bandingkan keduanya</option>
+                            <option value="iteratif">Iteratif saja</option>
+                            <option value="rekursif">Rekursif saja</option>
+                        </select>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="ukuran-a">Ukuran daftar A</label>
+                            <input id="ukuran-a" name="m" type="text" inputmode="numeric" placeholder="Semua" maxlength="4" autocomplete="off" aria-describedby="bantuan-ukuran">
+                        </div>
+                        <div class="field">
+                            <label for="ukuran-b">Ukuran daftar B</label>
+                            <input id="ukuran-b" name="n" type="text" inputmode="numeric" placeholder="Semua" maxlength="4" autocomplete="off" aria-describedby="bantuan-ukuran">
+                        </div>
+                    </div>
+                    <p class="note" id="bantuan-ukuran">Kosongkan untuk memakai semua teman. Jika diisi, program mengambil sejumlah ID pertama dari daftar yang sudah diurutkan.</p>
+                    <p class="error" id="pesan-error" role="alert" hidden></p>
+                    <button class="primary" id="jalankan" type="submit">Hitung LCS</button>
+                </form>
+            </section>
+
+            <section class="result" id="hasil-lcs" aria-labelledby="judul-hasil">
+                <h2 id="judul-hasil">Hasil uji langsung</h2>
+                <p id="status-lcs" class="status" role="status">Belum ada hasil. Tekan <b>Hitung LCS</b> untuk mencoba pasangan akun 0 dan 1.</p>
+                <div id="isi-hasil" hidden>
+                    <dl class="metrics">
+                        <div><dt>Panjang LCS</dt><dd id="panjang-lcs"></dd></div>
+                        <div><dt>Skor kemiripan (Dice)</dt><dd id="skor-persen"></dd></div>
+                    </dl>
+                    <p id="ukuran-hasil" class="note"></p>
+                    <table class="result-table">
+                        <caption>Median waktu per panggilan LCS</caption>
+                        <thead><tr><th scope="col">Metode</th><th scope="col">Waktu (µs)</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Iteratif</th><td id="waktu-iteratif"></td></tr>
+                            <tr><th scope="row">Rekursif</th><td id="waktu-rekursif"></td></tr>
+                        </tbody>
+                    </table>
+                    <figure class="live-figure">
+                        <figcaption id="judul-plot">Grafik uji langsung</figcaption>
+                        <div id="grafik-langsung" role="img" aria-label="Grafik waktu LCS">
+                            <div id="baris-iteratif" class="bar-row">
+                                <span>Iteratif</span>
+                                <svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect id="bar-iteratif" height="8" width="0" class="iteratif"/></svg>
+                            </div>
+                            <div id="baris-rekursif" class="bar-row">
+                                <span>Rekursif</span>
+                                <svg aria-hidden="true" viewBox="0 0 100 8" preserveAspectRatio="none"><rect id="bar-rekursif" height="8" width="0" class="rekursif"/></svg>
+                            </div>
+                            <div class="bar-scale" aria-hidden="true"><span>0</span><span id="batas-grafik"></span></div>
+                        </div>
+                    </figure>
+                    <p id="metode-hasil" class="note"></p>
+                </div>
+            </section>
+        </div>
+
+        <section class="archive" id="benchmark" aria-labelledby="judul-benchmark">
+            <div class="archive-heading">
+                <h2 id="judul-benchmark">Benchmark tersimpan</h2>
+                <div class="archive-links">
+                    <a href="/benchmark/grafik.svg">Buka grafik penuh</a>
+                    <a href="/benchmark/ringkasan.csv" download="ringkasan-lcs.csv">Unduh CSV</a>
+                </div>
+            </div>
+            <p class="note">Ini hasil eksperimen untuk poster, bukan hasil uji langsung di atas. Akun 107 dan 1684 diuji pada enam ukuran input, dengan 25 pengukuran per metode pada setiap ukuran.</p>
+            <figure class="archive-figure">
+                <img id="grafik-benchmark" src="/benchmark/grafik.svg" width="1020" height="540" alt="Grafik median waktu LCS iteratif dan rekursif pada enam ukuran daftar teman, dari 10 hingga 400 teman per daftar.">
+                <figcaption id="status-benchmark" class="note" role="status">Memuat grafik benchmark.</figcaption>
+            </figure>
+            <table class="result-table archived-table">
+                <caption>Median dari benchmark tersimpan</caption>
+                <thead><tr><th scope="col">Teman per daftar</th><th scope="col">Iteratif (µs)</th><th scope="col">Rekursif (µs)</th></tr></thead>
+                <tbody id="baris-benchmark"><!-- baris-benchmark --></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="wrap footer">
+        <p>Sumber data: <a href="https://snap.stanford.edu/data/ego-Facebook.html">Stanford SNAP, Social Circles: Facebook</a></p>
+        <p>LCS dihitung dari ID unik yang diurutkan, bukan dari kedekatan atau aktivitas akun.</p>
+    </footer>
+</body>
+</html>

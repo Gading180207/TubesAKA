@@ -1,0 +1,17 @@
+/facebook_combined.txt
+/facebook_combined.txt.gz
+/program
+/program(Iteratif)
+/program(rekursif)
+/app/demo-lcs.png
+/benchmark/grafik_lcs.png
+/benchmark/grafik_lcs_poster.png
+*.exe
+*.o
+*.zip
+__pycache__/
+*.py[cod]
+.venv/
+.hermes/
+.env
+.env.*

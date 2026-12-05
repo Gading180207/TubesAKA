@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="540" viewBox="0 0 1020 540" role="img" aria-labelledby="judul deskripsi">
+<title id="judul">Running time LCS iteratif dan rekursif</title>
+<desc id="deskripsi">Median durasi untuk enam ukuran daftar teman, masing-masing 25 pengukuran per metode.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#172638">
+<text x="38" y="44" font-size="29" font-weight="700">Running time LCS iteratif dan rekursif</text>
+<text x="38" y="73" font-size="17" >Facebook Ego Network | Akun 107 dan 1684 | Median dari 25 pengukuran per metode</text>
+<text x="104" y="98" font-size="15" >Waktu per panggilan LCS (µs)</text>
+<path d="M104,438.00H946" stroke="#dbe3e8"/>
+<text x="92" y="443.0" font-size="15" text-anchor="end">0</text>
+<path d="M104,372.00H946" stroke="#dbe3e8"/>
+<text x="92" y="377.0" font-size="15" text-anchor="end">250</text>
+<path d="M104,306.00H946" stroke="#dbe3e8"/>
+<text x="92" y="311.0" font-size="15" text-anchor="end">500</text>
+<path d="M104,240.00H946" stroke="#dbe3e8"/>
+<text x="92" y="245.0" font-size="15" text-anchor="end">750</text>
+<path d="M104,174.00H946" stroke="#dbe3e8"/>
+<text x="92" y="179.0" font-size="15" text-anchor="end">1000</text>
+<path d="M104,108.00H946" stroke="#dbe3e8"/>
+<text x="92" y="113.0" font-size="15" text-anchor="end">1250</text>
+<path d="M104,108V438H946" fill="none" stroke="#526579"/>
+<path d="M104.00,438v6" stroke="#526579"/>
+<text x="104.0" y="462" font-size="14" text-anchor="middle">10</text>
+<path d="M136.38,438v6" stroke="#526579"/>
+<text x="136.3846153846154" y="462" font-size="14" text-anchor="middle">25</text>
+<path d="M190.36,438v6" stroke="#526579"/>
+<text x="190.35897435897436" y="462" font-size="14" text-anchor="middle">50</text>
+<path d="M298.31,438v6" stroke="#526579"/>
+<text x="298.3076923076923" y="462" font-size="14" text-anchor="middle">100</text>
+<path d="M514.21,438v6" stroke="#526579"/>
+<text x="514.2051282051282" y="462" font-size="14" text-anchor="middle">200</text>
+<path d="M946.00,438v6" stroke="#526579"/>
+<text x="946.0" y="462" font-size="14" text-anchor="middle">400</text>
+<polyline points="104.00,437.90 136.38,437.42 190.36,436.60 298.31,435.14 514.21,428.36 946.00,400.89" fill="none" stroke="#18527e" stroke-width="3"/>
+<circle cx="104.00" cy="437.90" r="4.5" fill="#18527e"/>
+<circle cx="136.38" cy="437.42" r="4.5" fill="#18527e"/>
+<circle cx="190.36" cy="436.60" r="4.5" fill="#18527e"/>
+<circle cx="298.31" cy="435.14" r="4.5" fill="#18527e"/>
+<circle cx="514.21" cy="428.36" r="4.5" fill="#18527e"/>
+<circle cx="946.00" cy="400.89" r="4.5" fill="#18527e"/>
+<path d="M360,512h27" stroke="#18527e" stroke-width="3"/>
+<text x="394" y="518" font-size="16" >Iteratif</text>
+<polyline points="104.00,437.84 136.38,437.00 190.36,433.83 298.31,421.70 514.21,368.02 946.00,127.26" fill="none" stroke="#a43f1a" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="100.00" y="433.84" width="8" height="8" fill="#a43f1a"/>
+<rect x="132.38" y="433.00" width="8" height="8" fill="#a43f1a"/>
+<rect x="186.36" y="429.83" width="8" height="8" fill="#a43f1a"/>
+<rect x="294.31" y="417.70" width="8" height="8" fill="#a43f1a"/>
+<rect x="510.21" y="364.02" width="8" height="8" fill="#a43f1a"/>
+<rect x="942.00" y="123.26" width="8" height="8" fill="#a43f1a"/>
+<path d="M493,512h27" stroke="#a43f1a" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="527" y="518" font-size="16" >Rekursif (memoization)</text>
+<text x="525" y="491" font-size="17" text-anchor="middle">Jumlah teman per daftar (m = n)</text>
+</g></svg>

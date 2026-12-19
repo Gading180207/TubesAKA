@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LCS pertemanan | Kelompok 2</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Lewati navigasi</a>
+    <header>
+      <div class="wrap head">
+        <strong class="brand"
+          ><span class="lens" aria-hidden="true"></span>LCS
+          <span>Pertemanan</span></strong
+        >
+        <nav aria-label="Tampilan">
+          <a href="#uji" aria-current="page">Uji langsung</a
+          ><a href="#benchmark">Benchmark</a>
+        </nav>
+        <span class="team">IF-49-10 &nbsp; / &nbsp; Kelompok 2</span>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+      <section id="uji" aria-labelledby="judul">
+        <h1 id="judul">Bandingkan daftar teman</h1>
+        <p class="lead">
+          Ukur waktu LCS iteratif dan rekursif untuk mencari teman bersama.
+        </p>
+        <div class="work">
+          <form id="form">
+            <label for="contoh">Pasangan akun</label>
+            <select id="contoh">
+              <option value="awal">Daftar lengkap · 0 dan 1</option>
+              <option value="besar">700 ID · 107 dan 1684</option>
+              <option value="identik">25 ID identik · 2123 dan 2275</option>
+              <option value="sebagian">20 dari 25 sama · 1962 dan 2615</option>
+              <option value="terpisah">Tanpa irisan · 107 dan 686</option>
+              <option value="sendiri">Masukkan sendiri</option>
+            </select>
+            <div class="fields">
+              <label
+                >ID akun A<input
+                  name="id_a"
+                  id="a"
+                  type="number"
+                  min="0"
+                  max="2147483647"
+                  required
+                  value="0"
+              /></label>
+              <label
+                >ID akun B<input
+                  name="id_b"
+                  id="b"
+                  type="number"
+                  min="0"
+                  max="2147483647"
+                  required
+                  value="1"
+              /></label>
+              <label
+                >Batas A (m)<input
+                  name="m"
+                  id="m"
+                  type="number"
+                  min="1"
+                  max="1500"
+                  placeholder="Semua"
+                  aria-describedby="hint"
+              /></label>
+              <label
+                >Batas B (n)<input
+                  name="n"
+                  id="n"
+                  type="number"
+                  min="1"
+                  max="1500"
+                  placeholder="Semua"
+                  aria-describedby="hint"
+              /></label>
+            </div>
+            <p id="hint" class="small">
+              Isi batas untuk mengambil beberapa ID pertama dari daftar terurut.
+            </p>
+            <fieldset>
+              <legend>Algoritma</legend>
+              <div class="modes">
+                <label
+                  ><input
+                    type="radio"
+                    name="mode"
+                    value="keduanya"
+                    checked
+                  /><span>Keduanya</span></label
+                >
+                <label
+                  ><input type="radio" name="mode" value="iteratif" /><span
+                    >Iteratif</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="mode" value="rekursif" /><span
+                    >Rekursif</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+            <p role="alert" id="error" hidden></p>
+            <button id="run" type="submit">Hitung LCS</button>
+          </form>
+          <section class="output" aria-labelledby="nilai">
+            <div class="top">
+              <h2 id="nilai">Hasil uji</h2>
+              <span class="small" id="size"></span>
+            </div>
+            <p id="status" role="status">Menyiapkan pengujian…</p>
+            <div id="result" hidden>
+              <div class="summary">
+                <div class="sets" role="img" id="sets">
+                  <div><strong id="onlyA"></strong>Hanya A</div>
+                  <div><strong id="lcs"></strong>Bersama</div>
+                  <div><strong id="onlyB"></strong>Hanya B</div>
+                </div>
+                <div class="score">
+                  <span>Kemiripan Dice</span><strong id="score"></strong
+                  ><span id="formula"></span>
+                </div>
+              </div>
+              <table class="times">
+                <caption>
+                  Waktu eksekusi
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Metode</th>
+                    <th scope="col" colspan="2">Median (µs)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr id="iteratif">
+                    <th scope="row">Iteratif</th>
+                    <td>
+                      <div class="track"><span></span></div>
+                    </td>
+                    <td></td>
+                  </tr>
+                  <tr id="rekursif">
+                    <th scope="row">Rekursif</th>
+                    <td>
+                      <div class="track"><span></span></div>
+                    </td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p id="insight"></p>
+              <p class="small" id="method"></p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="benchmark" aria-labelledby="judul2" hidden>
+        <div class="top">
+          <h1 id="judul2">Waktu eksekusi LCS</h1>
+          <a class="csv" href="/benchmark.csv" download="benchmark-lcs.csv"
+            >Unduh CSV</a
+          >
+        </div>
+        <p class="lead">
+          Akun 107 dan 1684 · Median 25 pengukuran per metode setelah 3
+          pemanasan.
+        </p>
+        <p id="load" role="status">Membaca data benchmark…</p>
+        <div id="archive" hidden>
+          <div class="bench">
+            <figure>
+              <figcaption>
+                <span>Waktu (ms)</span
+                ><span class="legend"><i>Iteratif</i><i>Rekursif</i></span>
+              </figcaption>
+              <div id="plot"></div>
+              <p class="axis">Jumlah ID per daftar (m = n)</p>
+            </figure>
+            <table class="data">
+              <caption>
+                Median per ukuran
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Jumlah ID</th>
+                  <th scope="col">Iteratif<br />(ms)</th>
+                  <th scope="col">Rekursif<br />(ms)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="finding" id="finding"></p>
+          <p class="small">
+            Eksperimen tersimpan · Go 1.27.4 · Linux amd64 · Ryzen 7 5800H.
+            Pengukuran mencakup pembuatan tabel, tanpa pembacaan atau pengurutan
+            data.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Analisis Kompleksitas Algoritma · Topik 172</span
+      ><a href="https://snap.stanford.edu/data/ego-Facebook.html"
+        >Data Facebook dari Stanford SNAP</a
+      >
+    </footer>
+  </body>
+</html>

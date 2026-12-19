@@ -1,32 +1,43 @@
-# Tubes AKA Kelompok 2: LCS pada daftar pertemanan Facebook
+# LCS pada daftar teman Facebook
 
-Topik 172. Aplikasi membandingkan daftar teman dua akun anonim dengan Longest Common Subsequence (LCS) iteratif dan rekursif dengan memoization. Setelah kedua daftar ID unik diurutkan, panjang LCS sama dengan jumlah teman bersama. Skor Sørensen–Dice dihitung dari panjang LCS dan ukuran kedua daftar yang dipakai.
+Analisis Kompleksitas Algoritma, IF-49-10, Kelompok 2, Topik 172. Rafi Putra Effendi dan Gading Huga Pranata.
 
-## Menjalankan demo
+## Menjalankan aplikasi
 
-Butuh Python 3.8+ dan `g++` dengan dukungan C++11. Tidak perlu `pip install` atau Node.js. Jalankan dari folder utama proyek.
+Gunakan Go 1.22 atau lebih baru dari folder yang memuat `go.mod`. Semua dependensi ada di standard library. Di terminal, jalankan:
 
-1. Kalau `facebook_combined.txt` belum ada, unduh [arsip resmi Stanford SNAP](https://snap.stanford.edu/data/facebook_combined.txt.gz), lalu ekstrak file `.txt` ke folder yang sama dengan `README.md`. Untuk Linux:
+```sh
+go run . -unduh
+```
 
-   ```sh
-   curl -fsSL -o facebook_combined.txt.gz https://snap.stanford.edu/data/facebook_combined.txt.gz && gzip -d facebook_combined.txt.gz
-   ```
+Buka http://127.0.0.1:8765. Bila port sudah terpakai, jalankan `go run . -unduh -port 8766` dan buka http://127.0.0.1:8766. Hentikan dengan Ctrl+C.
 
-2. Jalankan `python app/server.py`, lalu buka [http://127.0.0.1:8765](http://127.0.0.1:8765). Jika port itu sudah dipakai, jalankan `python app/server.py --port 8766` dan buka alamat yang tercetak di terminal.
-3. Pilih **Akun 0 dan 1**, biarkan ukuran daftar kosong, lalu pilih **Bandingkan keduanya** dan klik **Hitung LCS**. Hasilnya **LCS 16** dan **Dice 8,79%**. Preset **400 × 400** memakai potongan daftar akun 107 dan 1684, dengan hasil **LCS 4** dan **Dice 1,00%**.
+`-unduh` hanya mengambil data jika belum tersedia. Alternatif manual: unduh [facebook_combined.txt.gz](https://snap.stanford.edu/data/facebook_combined.txt.gz), ekstrak `facebook_combined.txt` di sebelah `go.mod`. Selanjutnya `go run .` dapat digunakan tanpa internet.
 
-Demo berjalan lokal dan tidak perlu internet setelah dataset tersedia. Hentikan server dengan `Ctrl+C`.
+## Uji langsung
 
-## Source code dan hasil eksperimen
+Pilih contoh atau masukkan dua ID. Batas m dan n mengambil ID pertama dari daftar teman unik yang diurutkan. Kosongkan untuk memakai seluruh daftar. Pilih kedua metode atau salah satunya, lalu klik **Hitung LCS**. Diagram menunjukkan anggota tiap bagian, bukan perbandingan luas.
 
-- `main(iteratif).cpp` dan `main(rekursif).cpp` berisi implementasi asli. Aplikasi memanggil kedua fungsi C++ dari `app/worker.cpp` tanpa menulis ulang algoritmanya.
-- `app/` berisi antarmuka dengan pilihan metode dan ukuran input, tabel waktu, grafik uji langsung, dan tampilan benchmark tersimpan. Uji langsung menampilkan median 11 pengukuran setelah 3 pemanasan.
-- [`benchmark/ringkasan.csv`](benchmark/ringkasan.csv) dan [`benchmark/grafik_lcs.svg`](benchmark/grafik_lcs.svg) adalah snapshot yang sama untuk poster. Akun 107 dan 1684 diuji dengan 10, 25, 50, 100, 200, dan 400 ID pertama dari masing-masing daftar terurut. Data ulangan ada di [`hasil_mentah.csv`](benchmark/hasil_mentah.csv); konfigurasi dan hash ada di [`lingkungan.json`](benchmark/lingkungan.json).
+Pada akun 0 dan 1, daftar lengkap berukuran 347 dan 17. Panjang LCS = 16 dan Dice = 2 × 16 / (347 + 17) × 100% = 8,79%. Karena kedua daftar unik dan terurut, panjang LCS sama dengan ukuran irisan. Validasi ini tidak berlaku untuk urutan sembarang.
 
-Benchmark mengukur durasi pemanggilan LCS, termasuk alokasi, inisialisasi, dan pelepasan tabel, tetapi tidak termasuk baca dataset atau sorting. Kedua metode menerima input yang sama dan dikompilasi dengan opsi yang sama (`g++ -std=c++11 -O2`). Setelah 5 pemanasan, tiap metode diukur 25 kali dengan urutan bergantian; grafik memakai median. Pada keenam ukuran yang diuji, median iteratif lebih rendah. Pada 400 × 400, mediannya 140,555 µs (iteratif) dan 1.177,062 µs (rekursif). Itu hasil pada input dan lingkungan uji ini, bukan klaim bahwa iteratif selalu lebih cepat.
+`lcs.go` berisi iterasi bottom-up dan rekursi top-down dengan memo. Saat dua ID berbeda, `>` membandingkan panjang dua subsolusi. Iterasi mengisi seluruh tabel. Rekursi menghitung submasalah saat dibutuhkan dan menyimpan hasilnya. Untuk dua daftar identik, rekursi mengikuti diagonal. Kedua implementasi tetap menyiapkan tabel penuh, sehingga waktu total dan ruang tabel Θ(mn) untuk m,n positif.
 
-Kompleksitas waktu kedua implementasi adalah `O(m × n)` untuk panjang daftar `m` dan `n`. Iteratif mengisi `m × n` sel. Rekursif menyimpan hasil tiap state yang dihitung agar tidak menghitungnya ulang, tetapi tetap menginisialisasi seluruh tabel memo.
+## Benchmark
 
-Untuk mengulang eksperimen, jalankan `python benchmark/jalankan.py` dari folder utama. Gunakan salinan kerja jika ingin mempertahankan angka untuk poster, karena perintah ini memperbarui CSV, SVG, dan metadata benchmark.
+`ukur.go` menggunakan `time.Now()` dan `time.Since()` di sekitar pemanggilan fungsi LCS. Durasi mencakup pembuatan dan pengisian tabel, tanpa pembacaan, pengurutan, validasi, atau tampilan. Setelah tiga pemanasan per metode, program mengambil median dari 11 ulangan pada uji langsung (µs) atau 25 ulangan pada benchmark. Urutan metode bergantian. Hasil berubah mengikuti komputer dan beban sistem.
 
-**Sumber data:** [Stanford SNAP: Social Circles: Facebook](https://snap.stanford.edu/data/ego-Facebook.html), J. McAuley dan J. Leskovec, *Learning to Discover Social Circles in Ego Networks*, NIPS 2012.
+Grafik dan tabel membaca `web/benchmark.csv`, dengan satuan dikonversi dari µs ke ms. Poster memakai pengukuran yang sama: Go 1.27.4, Linux amd64, Ryzen 7 5800H, satu CPU logis. Pada akun 107 dan 1684, iterasi lebih cepat di delapan ukuran yang diuji. Tiga pasangan dengan 25 ID dan satu pasangan daftar penuh disertakan di CSV sebagai pembanding.
+
+```sh
+go test -v ./...
+go run . -benchmark
+```
+
+Pengujian `TestFacebook` dilewati bila data belum tersedia. Perintah terakhir mencetak hasil baru tanpa menimpa CSV poster.
+
+## Referensi
+
+- J. McAuley dan J. Leskovec, [Learning to Discover Social Circles in Ego Networks](https://snap.stanford.edu/data/ego-Facebook.html), 2012.
+- [MIT 6.006, Lecture 16: Dynamic Programming Subproblems, bagian LCS](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/28461a74f81101874a13d9679a40584d_MIT6_006S20_lec16.pdf).
+- [Go: paket time](https://pkg.go.dev/time#Since).
+- [Kelompok 1 IF-49-10](https://github.com/AlthafTM/TubesAKA_Kelompok1_IF-49-10), referensi format pseudocode dan pembanding LCS pada teks.
